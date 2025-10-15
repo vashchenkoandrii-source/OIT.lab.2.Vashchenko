@@ -1,0 +1,74 @@
+<!DOCTYPE html> 
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/wardroom.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Clicker+Script&display=swap" rel="stylesheet">
+    <title>Опитувальник</title>
+</head>
+<body>
+
+    <div class="back-btn">
+        <a href="index.html">← На головну</a>
+    </div>
+
+    <form action="handler.php">
+        <h1>Опитувальник про відпочинок</h1>
+
+        <p><b>Які види відпочинку ви надаєте перевагу?</b></p>
+        <p>
+            <input type="checkbox" id="q1">
+            <label for="q1">Подорожі за кордон</label><br>
+            <input type="checkbox" id="q2">
+            <label for="q2">Активний спорт</label><br>
+            <input type="checkbox" id="q3">
+            <label for="q3">Відпочинок на природі</label><br>
+            <input type="checkbox" id="q4">
+            <label for="q4">Читання / кіно</label>
+        </p>
+
+        <p><b>Який сезон ви вважаєте найкращим для відпустки?</b></p>
+        <p>
+            <input type="radio" id="q5" name="season" value="summer">
+            <label for="q5">Літо</label><br>
+            <input type="radio" id="q6" name="season" value="winter">
+            <label for="q6">Зима</label><br>
+            <input type="radio" id="q7" name="season" value="spring">
+            <label for="q7">Весна</label><br>
+            <input type="radio" id="q8" name="season" value="autumn">
+            <label for="q8">Осінь</label>
+        </p>
+
+        <p><b>Який транспорт ви зазвичай обираєте для подорожей?</b></p>
+        <p>
+            <input type="checkbox" id="q9">
+            <label for="q9">Літак</label><br>
+            <input type="checkbox" id="q10">
+            <label for="q10">Поїзд</label><br>
+            <input type="checkbox" id="q11">
+            <label for="q11">Автомобіль</label><br>
+            <input type="checkbox" id="q12">
+            <label for="q12">Автобус</label>
+        </p>
+
+        <p><b>Який формат подорожі вам більше подобається?</b></p>
+        <p>
+            <input type="radio" id="q13" name="format" value="solo">
+            <label for="q13">Соло</label><br>
+            <input type="radio" id="q14" name="format" value="family">
+            <label for="q14">З сім'єю</label><br>
+            <input type="radio" id="q15" name="format" value="friends">
+            <label for="q15">З друзями</label>
+        </p>
+
+        <div>
+            <input type="submit" value="Відправити">
+            <input type="reset" value="Очистити">
+        </div>
+    </form>
+</body>
+</html>

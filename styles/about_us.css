@@ -1,0 +1,188 @@
+body {
+  background-image: linear-gradient(to right bottom, #3c1f0d 10%, #8b5e3c 40%, #c6a679 70%, #2c1810 100%);
+  font-size: 1rem;
+}
+
+/* Заголовок */
+h1 {
+  font-family: "Clicker Script", cursive;
+  font-size: 3.5rem;
+  color: #fff4e1;
+  text-shadow: 0.25rem 0.25rem 0.8rem rgba(0, 0, 0, 0.8);
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: #f0dbc2;
+  text-shadow: 0.15rem 0.15rem 0.5rem rgba(0, 0, 0, 0.6);
+}
+
+/* Контейнер про нас */
+.about-content {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 1100px;
+  margin: 2.5rem auto;
+  padding: 1.5rem 2rem;
+}
+
+/* Контейнер із зображенням */
+.about-img {
+  position: relative;
+  width: 430px;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 1.2rem;
+  box-shadow: 0 0.8rem 1.2rem rgba(0, 0, 0, 0.5);
+  background: linear-gradient(-45deg, transparent 50px, #6b4b3a 0);
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+/* Ефект загнутого кута */
+.about-img::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, #fff4e0 0%, #e1c3a0 60%, #9a6e4f 100%);
+  clip-path: polygon(100% 0, 0 0, 100% 100%);
+  box-shadow: -0.2rem 0.2rem 0.6rem rgba(0, 0, 0, 0.3);
+  z-index: 3;
+}
+
+/* Фото */
+.about-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(40%);
+  transition: filter 0.6s ease, transform 0.5s ease;
+  z-index: 1;
+}
+
+/* Текст поверх фото */
+.about-img .hover-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #f8e9d5;
+  font-family: "Playfair Display", serif;
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.about-img .hover-text h2 {
+  font-family: "Clicker Script", cursive;
+  font-size: 2.3rem;
+  margin-bottom: 0.5rem;
+  color: #ffe8c9;
+  text-shadow: 0.2rem 0.2rem 0.5rem rgba(0, 0, 0, 0.8);
+}
+
+.about-img .hover-text p {
+  font-size: 1rem;
+  color: #f0dbc2;
+  text-shadow: 0.1rem 0.1rem 0.4rem rgba(0, 0, 0, 0.6);
+}
+
+/* Ефект при наведенні */
+.about-img:hover img {
+  filter: brightness(95%);
+  transform: scale(1.06);
+}
+
+.about-img:hover .hover-text {
+  opacity: 0;
+}
+
+.about-img:hover {
+  transform: scale(1.03);
+}
+
+/* Текстова частина */
+.about-text {
+  color: #f7e8cf;
+  text-shadow: 0.1rem 0.1rem 0.3rem rgba(0, 0, 0, 0.6);
+  max-width: 600px;
+}
+
+.about-text h2 {
+  font-family: "Clicker Script", cursive;
+  font-size: 2.1rem;
+  margin: 0 0 0.7rem 0;
+  color: #ffdfa8;
+}
+
+.about-text ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0 0;
+}
+
+.about-text ul li::before {
+  content: "🎮 ";
+  color: #e2b679;
+}
+
+/* Адаптивність */
+@media (max-width: 1024px) {
+  .about-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .about-img {
+    width: 90%;
+    max-width: 450px;
+  }
+
+  .about-text {
+    width: 90%;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.8rem;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+  }
+
+  .about-img {
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  h3 {
+    font-size: 1rem;
+  }
+
+  .hover-text h2 {
+    font-size: 1.5rem;
+  }
+
+  .hover-text p {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,188 @@
+/* === Змінні кольорів, шрифтів і ефектів === */
+:root {
+  /* Основні кольори */
+  --color-grey: #2c2c2c;
+  --color-brown: #a67b5b;
+  --color-brown-dark: #5c4033;
+  --color-accent-light: #d2a679;
+  --color-text-light: #f5e6d3;
+  --color-bg-light: #fff;
+
+  /* Ефекти */
+  --shadow-dark: rgba(0, 0, 0, 0.6);
+  --shadow-text: rgba(0, 0, 0, 0.8);
+  --blur-intensity: 8px;
+
+  /* Шрифти */
+  --font-main: "Playfair Display", serif;
+  --font-accent: "Clicker Script", cursive;
+
+  /* Розміри */
+  --radius-main: 0.8rem;
+  --radius-form: 1.2rem;
+}
+
+/* === Фон сторінки === */
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background-image: radial-gradient(
+    circle at top,
+    rgb(132, 86, 96) 0%,
+    rgb(216, 177, 103) 35%,
+    rgb(112, 63, 45) 70%,
+    var(--color-bg-light) 100%
+  );
+  background-attachment: fixed;
+  color: var(--color-text-light);
+}
+
+/* === Кнопка повернення === */
+.back-btn {
+  margin: 1.5rem;
+}
+
+.back-btn a {
+  text-decoration: none;
+  color: var(--color-brown);
+  background: linear-gradient(135deg, var(--color-brown), var(--color-brown-dark));
+  padding: 0.7rem 1.5rem;
+  border-radius: var(--radius-main);
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.back-btn a:hover {
+  background: linear-gradient(135deg, var(--color-text-light), var(--color-accent-light));
+  color: var(--color-grey);
+  transform: scale(1.05);
+}
+
+/* === Форма === */
+form {
+  background: rgba(44, 44, 44, 0.95);
+  padding: 2.5rem;
+  border-radius: var(--radius-form);
+  color: var(--color-bg-light);
+  max-width: 550px;
+  margin: 3rem auto;
+  font-family: var(--font-main);
+  box-shadow: 0 0 1rem var(--shadow-dark);
+  backdrop-filter: blur(var(--blur-intensity));
+}
+
+/* === Заголовок === */
+h1 {
+  font-family: var(--font-accent);
+  color: var(--color-text-light);
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  text-shadow: 0.2rem 0.2rem 0.5rem var(--shadow-text);
+}
+
+/* === Тексти і поля === */
+form p {
+  margin: 1rem 0 0.5rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  font-size: 1.1rem;
+}
+
+input,
+select,
+textarea {
+  margin: 0.3rem 0;
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-brown);
+  background: var(--color-bg-light);
+  color: var(--color-grey);
+  font-size: 1rem;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-accent-light);
+  box-shadow: 0 0 0.4rem var(--color-accent-light);
+}
+
+/* === Кнопки === */
+input[type="submit"],
+input[type="reset"] {
+  background: linear-gradient(135deg, var(--color-brown), var(--color-brown-dark));
+  color: var(--color-bg-light);
+  border: none;
+  cursor: pointer;
+  margin-top: 1rem;
+  margin-right: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 0.6rem;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, var(--color-text-light), var(--color-accent-light));
+  color: var(--color-grey);
+}
+
+/* === Адаптивність === */
+@media (max-width: 1024px) {
+  form {
+    max-width: 90%;
+    padding: 2rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    background-image: radial-gradient(
+      circle at center,
+      rgb(132, 86, 96),
+      rgb(216, 177, 103),
+      rgb(112, 63, 45)
+    );
+  }
+
+  form {
+    padding: 1.5rem;
+    border-radius: 1rem;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  input[type="submit"],
+  input[type="reset"] {
+    width: 100%;
+    margin: 0.4rem 0;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  form {
+    padding: 1.2rem;
+  }
+
+  .back-btn a {
+    display: block;
+    text-align: center;
+    margin: 0 auto;
+  }
+}

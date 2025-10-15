@@ -1,0 +1,209 @@
+/* === Змінні кольорів і шрифтів === */
+:root {
+  /* Кольори */
+  --color-bg-start: #1b1f24;
+  --color-bg-end: #2b3038;
+  --color-text-main: #f5f5f5;
+  --color-accent: #ffd27f;
+  --color-accent-hover: #ffcb66;
+  --color-border: #3a3f47;
+  --color-bg-input: #242a31;
+  --color-bg-input-focus: #2f3540;
+  --color-reset-btn: #3a3f47;
+  --color-reset-btn-hover: #4b525d;
+  --color-valid: #50c878;
+  --color-invalid: #ff6b6b;
+  --color-bg-invalid: #3a2525;
+  --color-bg-valid: #243528;
+
+  /* Шрифти */
+  --font-main: "Poppins", sans-serif;
+  --font-heading: "Playfair Display", serif;
+
+  /* Інше */
+  --shadow-dark: rgba(0, 0, 0, 0.6);
+  --radius: 0.6rem;
+}
+
+/* === Основні стилі сторінки === */
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-end));
+  color: var(--color-text-main);
+  background-attachment: fixed;
+}
+
+/* === Заголовок === */
+header {
+  text-align: center;
+  padding: 2rem 1rem 0;
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  color: var(--color-accent);
+  text-shadow: 0 0.3rem 0.6rem var(--shadow-dark);
+  margin-bottom: 1rem;
+}
+
+/* === Основний контейнер === */
+.registration-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 1rem;
+  min-height: 80vh;
+}
+
+/* === Форма реєстрації === */
+.registration-form {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2.5rem;
+  border-radius: 1.2rem;
+  box-shadow: 0 0 1.2rem var(--shadow-dark);
+  width: 100%;
+  max-width: 450px;
+  backdrop-filter: blur(10px);
+}
+
+.registration-form form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* === Поля вводу === */
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 0.8rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg-input);
+  color: var(--color-text-main);
+  font-size: 1rem;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+input:focus {
+  border-color: var(--color-accent);
+  background: var(--color-bg-input-focus);
+  outline: none;
+}
+
+/* === Кнопки === */
+.form-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+button[type="submit"],
+button[type="reset"] {
+  flex: 1;
+  padding: 0.8rem 1.2rem;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+button[type="submit"] {
+  background: var(--color-accent);
+  color: var(--color-bg-start);
+  margin-right: 0.5rem;
+}
+
+button[type="submit"]:hover {
+  background: var(--color-accent-hover);
+}
+
+button[type="reset"] {
+  background: var(--color-reset-btn);
+  color: var(--color-text-main);
+}
+
+button[type="reset"]:hover {
+  background: var(--color-reset-btn-hover);
+}
+
+/* === Нижній колонтитул === */
+footer {
+  text-align: center;
+  padding: 1rem 0 2rem;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+footer a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* === Валідація === */
+input:required:invalid {
+  border-color: var(--color-invalid);
+  background: var(--color-bg-invalid);
+}
+
+input:required:valid {
+  border-color: var(--color-valid);
+  background: var(--color-bg-valid);
+}
+
+/* === Адаптивність === */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.3rem;
+  }
+
+  .registration-form {
+    padding: 2rem;
+  }
+
+  button[type="submit"],
+  button[type="reset"] {
+    font-size: 0.95rem;
+    padding: 0.7rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .registration-form {
+    padding: 1.5rem;
+  }
+
+  .form-buttons {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  button[type="submit"],
+  button[type="reset"] {
+    width: 100%;
+  }
+}
